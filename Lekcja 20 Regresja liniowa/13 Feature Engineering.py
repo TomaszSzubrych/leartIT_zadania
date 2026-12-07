@@ -6,7 +6,13 @@ import pandas as pd
 from sklearn.linear_model import LinearRegression
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import r2_score
-from lesson20_common import california_data
+from sklearn.datasets import fetch_california_housing
+import pandas as pd
+
+def california_data():
+    dataset = fetch_california_housing()
+    return pd.DataFrame(dataset.data, columns=dataset.feature_names), pd.Series(dataset.target, name="MedHouseVal")
+
 
 X, y = california_data()
 engineered = X.copy()

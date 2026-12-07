@@ -1,7 +1,13 @@
 """Zadanie 8: predykcje dla pięciu przykładowych dzielnic."""
 import pandas as pd
 from sklearn.linear_model import LinearRegression
-from lesson20_common import california_data
+from sklearn.datasets import fetch_california_housing
+import pandas as pd
+
+def california_data():
+    dataset = fetch_california_housing()
+    return pd.DataFrame(dataset.data, columns=dataset.feature_names), pd.Series(dataset.target, name="MedHouseVal")
+
 
 X, y = california_data()
 model = LinearRegression().fit(X, y)

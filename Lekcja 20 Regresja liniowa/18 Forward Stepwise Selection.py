@@ -5,7 +5,13 @@ sys.stdout.reconfigure(encoding="utf-8")
 import matplotlib.pyplot as plt
 from sklearn.linear_model import LinearRegression
 from sklearn.model_selection import KFold,cross_val_score
-from lesson20_common import california_data
+from sklearn.datasets import fetch_california_housing
+import pandas as pd
+
+def california_data():
+    dataset = fetch_california_housing()
+    return pd.DataFrame(dataset.data, columns=dataset.feature_names), pd.Series(dataset.target, name="MedHouseVal")
+
 
 X,y=california_data(); rng=np.random.default_rng(42); idx=rng.choice(len(y),size=2500,replace=False); X=X.iloc[idx]; y=y.iloc[idx]
 remaining=list(X.columns); selected=[]; scores=[]; best_score=-np.inf

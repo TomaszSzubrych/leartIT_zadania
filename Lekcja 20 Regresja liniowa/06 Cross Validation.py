@@ -4,7 +4,13 @@ import sys
 sys.stdout.reconfigure(encoding="utf-8")
 from sklearn.linear_model import LinearRegression
 from sklearn.model_selection import KFold, cross_val_score
-from lesson20_common import california_data
+from sklearn.datasets import fetch_california_housing
+import pandas as pd
+
+def california_data():
+    dataset = fetch_california_housing()
+    return pd.DataFrame(dataset.data, columns=dataset.feature_names), pd.Series(dataset.target, name="MedHouseVal")
+
 
 X, y = california_data()
 # Ta sama próbka i deterministyczne przetasowanie pozwalają szybko porównać K.

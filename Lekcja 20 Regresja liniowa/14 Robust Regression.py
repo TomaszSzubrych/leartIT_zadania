@@ -7,7 +7,13 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.linear_model import LinearRegression, HuberRegressor
 from sklearn.metrics import r2_score, mean_squared_error, mean_absolute_error
-from lesson20_common import california_data
+from sklearn.datasets import fetch_california_housing
+import pandas as pd
+
+def california_data():
+    dataset = fetch_california_housing()
+    return pd.DataFrame(dataset.data, columns=dataset.feature_names), pd.Series(dataset.target, name="MedHouseVal")
+
 
 X, y = california_data()
 X = X.sample(n=7000, random_state=42)

@@ -16,7 +16,34 @@ from sklearn.model_selection import KFold, cross_val_score, train_test_split
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.base import clone
-from lesson20_common import normal_ppf
+import math
+
+def normal_ppf(p):
+    """Kwantyl rozk?adu standardowego N(0, 1), wyznaczony metod? bisekcji."""
+    if not 0 < p < 1:
+        return -math.inf if p <= 0 else math.inf
+    lo, hi = -10.0, 10.0
+    for _ in range(60):
+        mid = (lo + hi) / 2
+        cdf = 0.5 * (1 + math.erf(mid / math.sqrt(2)))
+        if cdf < p:
+            lo = mid
+        else:
+            hi = mid
+    return (lo + hi) / 2
+
+def jarque_bera(x):
+    import numpy as np
+    x = np.asarray(x, dtype=float)
+    deviations = x - x.mean()
+    scale = np.sqrt(np.mean(deviations**2))
+    if scale == 0:
+        return 0.0, 1.0
+    skew = np.mean((deviations / scale)**3)
+    excess = np.mean((deviations / scale)**4) - 3
+    statistic = len(x) / 6 * (skew**2 + excess**2 / 4)
+    return statistic, math.exp(-statistic / 2)
+
 
 # 1. Dane i cechy
 housing = fetch_california_housing()
